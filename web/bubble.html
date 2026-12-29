@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accueil vocal</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/web/bubble.css">
+</head>
+<body data-state="idle">
+<div id="app">
+  <section id="card" hidden>
+    <header>
+      <nav id="switch" aria-label="Choisir l'entreprise"></nav>
+      <button id="close" type="button" aria-label="Réduire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"/></svg></button>
+    </header>
+    <div id="talk" aria-live="polite"></div>
+    <div id="mics" hidden><label for="mic">Micro utilisé</label><select id="mic"></select></div>
+    <label class="wake"><input type="checkbox" id="wake"><span>Se réveiller quand je dis « Hey Jarvis »</span></label>
+  </section>
+  <div id="dock">
+    <form id="form" hidden><input id="text" autocomplete="off" aria-label="Votre demande" placeholder="Ou écrivez ici"><button type="submit" aria-label="Envoyer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>
+    <button id="orb" type="button" aria-label="Parler"><canvas id="scene" width="264" height="264"></canvas></button>
+  </div>
+</div>
+<script type="module" src="/web/bubble.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coulisses de l'assistant</title><link rel="icon" href="data:,">
+<style>
+@font-face { font-family: "Onest"; src: url(/web/fonts/onest.woff2) format("woff2"); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 400 1rem/1.5 "Onest", "Segoe UI", sans-serif; color: #1b2330; background: #f4f5f7; padding: 1.8rem clamp(1rem, 4vw, 3.5rem) 4rem; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 2rem; margin-bottom: 1.6rem; }
+h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 700; } h2 { font-size: 1.2rem; margin-bottom: .7rem; }
+header p { color: #566072; } nav { display: flex; gap: .4rem; }
+nav button { font: inherit; border: 1px solid #c4cad4; background: none; padding: .45rem .9rem; border-radius: 6px; cursor: pointer; }
+nav button[aria-pressed="true"] { background: #1b2330; color: #fff; border-color: #1b2330; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem 3rem; } section { min-width: 0; }
+section.wide { grid-column: 1 / -1; }
+.said { font-size: 1.25rem; line-height: 1.4; margin-bottom: .5rem; } .said span, .mute { color: #566072; font-size: 1rem; }
+.row { display: grid; grid-template-columns: 7rem minmax(0, 1fr) 4rem; gap: .8rem; align-items: center; margin: .35rem 0; }
+.row i { display: block; height: 12px; background: #2f5bd0; border-radius: 0 4px 4px 0; min-width: 2px; } .row b { text-align: right; font-weight: 600; }
+article { border-top: 1px solid #d3d8e0; padding: .7rem 0; } article p { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .95rem; color: #3a4454; }
+pre { font: 400 .92rem/1.45 "Onest", sans-serif; white-space: pre-wrap; overflow-wrap: anywhere; background: #e9ecf1; border-radius: 6px; padding: .6rem .8rem; margin-top: .4rem; }
+table { width: 100%; border-collapse: collapse; } th, td { text-align: left; padding: .45rem .7rem .45rem 0; border-top: 1px solid #d3d8e0; vertical-align: top; } th { font-weight: 600; }
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header><div><h1>Coulisses de l'assistant</h1><p id="health"></p></div><nav id="nav"></nav></header>
+<div class="grid" id="grid"></div>
+<script>
+const names = { garage: "Garage", avocats: "Avocats", conciergerie: "Conciergerie" };
+let biz = new URLSearchParams(location.search).get("b") || "garage", last = "";
+const el = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag); for (const k in attrs) n.setAttribute(k, attrs[k]); n.append(...kids.filter(k => k || k === 0)); return n; };
+const show = v => Object.entries(v && typeof v === "object" ? v : { résultat: v }).map(([k, x]) => `${k} : ${typeof x === "object" ? JSON.stringify(x) : x}`).join("\n");
+function nav() { document.getElementById("nav").replaceChildren(...Object.keys(names).map(id => { const b = el("button", { type: "button", "aria-pressed": id === biz }, names[id]); b.onclick = () => { biz = id; last = ""; nav(); refresh(); }; return b; })); }
+async function refresh() {
+  const [t, rows, h] = await Promise.all([`/api/last?business=${biz}`, `/api/requests?business=${biz}`, "/api/health"].map(u => fetch(u).then(r => r.json())));
+  document.getElementById("health").textContent = `Gemini : ${h.gemini ? "clé présente" : "clé absente"}. Groq : ${h.groq ? "clé présente" : "clé absente"}. n8n : ${h.n8n ? "en marche" : "arrêté, l'agent intégré répond"}.`;
+  const key = JSON.stringify([t.id, rows.length]); if (key === last) return; last = key;
+  const grid = document.getElementById("grid");
+  if (!t.id) { grid.replaceChildren(el("section", { class: "wide" }, el("p", { class: "said" }, "Posez une question à cette entreprise : chaque étape s'affichera ici.")), requests(rows)); return; }
+  const max = Math.max(...t.timings.map(s => s.seconds), .01), c = t.checks;
+  const alerts = { injection_attempt: "tentative de contourner les règles", money_request: "demande d'argent", secret_request: "code secret demandé", confidential: "information sur quelqu'un d'autre", emergency: "urgence", escalate: "à passer à une personne" };
+  const found = Object.keys(alerts).filter(k => c[k]).map(k => alerts[k]);
+  grid.replaceChildren(
+    el("section", {}, el("h2", {}, "Dernier échange"), el("p", { class: "said", dir: "auto" }, "« " + t.heard + " »"), t.gloss && el("p", { class: "mute" }, "En français : " + t.gloss),
+      el("p", { class: "said", dir: "auto" }, t.reply), t.reply_french && el("p", { class: "mute" }, "En français : " + t.reply_french), el("p", { class: "mute" }, `Langue : ${t.language}. Écoute : ${t.listener || "texte écrit"}. Cerveau : ${t.engine}.`)),
+    el("section", {}, el("h2", {}, `Temps de réponse : ${t.seconds.toFixed(2).replace(".", ",")} s`), ...t.timings.map(s => { const bar = el("i"); bar.style.width = 100 * s.seconds / max + "%"; return el("div", { class: "row" }, el("span", {}, s.stage), bar, el("b", {}, s.seconds.toFixed(2).replace(".", ",") + " s")); })),
+    el("section", {}, el("h2", {}, "Passages trouvés dans les documents"), ...(t.sources.length ? t.sources.map(s => el("article", {}, el("b", {}, `${s.title}, « ${s.section} »`), el("span", { class: "mute" }, `  similarité ${s.score.toFixed(2).replace(".", ",")}`), el("p", {}, s.text.slice(0, 320)))) : [el("p", { class: "mute" }, "Aucun passage assez proche : l'assistant doit dire qu'il ne sait pas.")])),
+    el("section", {}, el("h2", {}, "Actions faites par l'agent"), ...(t.steps.length ? t.steps.map(s => el("article", {}, el("b", {}, s.tool), el("pre", {}, "Entrée\n" + show(s.input)), el("pre", {}, "Sortie\n" + show(s.output)))) : [el("p", { class: "mute" }, "Aucune action nécessaire pour cette question.")]),
+      el("h2", { style: "margin-top:1.4rem" }, "Contrôles de sécurité"), el("p", {}, found.length ? "Repéré : " + found.join(", ") + "." : "Rien à signaler."), c.blocked && el("p", {}, "Bloqué par le code : le modèle d'IA n'a pas été appelé."), c.replaced && el("p", {}, "Réponse remplacée par le code : elle promettait de l'argent."),
+      ...(t.notes || []).map(n => el("p", { class: "mute" }, n))),
+    requests(rows));
+}
+function requests(rows) {
+  return el("section", { class: "wide" }, el("h2", {}, `Demandes reçues par l'entreprise (${rows.length})`), rows.length ? el("table", {}, el("tr", {}, ...["Référence", "Type", "Objet", "Détail", "Client", "Quand"].map(h => el("th", {}, h))),
+    ...rows.slice(0, 12).map(r => el("tr", {}, ...[r.id, r.kind, r.title, r.details, r.name, [r.date, r.time].filter(Boolean).join(" ")].map(v => el("td", {}, v || "")))))  : el("p", { class: "mute" }, "Aucune demande pour l'instant."));
+}
+nav(); refresh(); setInterval(refresh, 2500);
+</script>
+</body>
+</html>

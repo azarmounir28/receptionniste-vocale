@@ -1,0 +1,10 @@
+.env
+.venv/
+.cache/
+runtime/
+__pycache__/
+.pytest_cache/
+n8n-app/
+n8n-data/
+desktop/target/
+desktop/gen/

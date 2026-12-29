@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relier mon iPhone</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face { font-family: "Big Shoulders"; src: url(/web/fonts/bigshoulders.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Onest"; src: url(/web/fonts/onest.woff2) format("woff2"); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; } [hidden] { display: none !important; }
+body { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); font: 400 1.125rem/1.5 "Onest", "Segoe UI", sans-serif; color: #1d1c19; background: #f3f3f0; }
+aside { background: #ffc414; color: #1c1608; padding: 3rem; display: grid; place-content: center; justify-items: center; gap: 1.4rem; text-align: center; }
+#qr { width: min(38vw, 58vh); background: #fff; padding: 4%; border-radius: 14px; } #qr svg { display: block; width: 100%; height: auto; }
+#code { font: 800 3.4rem/1 "Big Shoulders", sans-serif; letter-spacing: .02em; }
+main { padding: 3rem clamp(2rem, 4vw, 4.5rem); align-self: center; max-width: 44rem; }
+h1 { font: 800 clamp(3rem, 5.6vw, 5rem)/.9 "Big Shoulders", sans-serif; margin-bottom: 1.4rem; }
+ol { padding-left: 1.3rem; margin: 1.4rem 0; } li { margin: .7rem 0; padding-left: .3rem; }
+p + p { margin-top: .9rem; } .note { color: #63615a; }
+button { font: 650 1.125rem/1 "Onest", sans-serif; border: 0; border-radius: 30px; padding: 1.1rem 1.7rem; background: #1c1608; color: #ffc414; cursor: pointer; margin-top: 1.4rem; }
+button.quiet { background: #e4e3dc; color: #1d1c19; } :focus-visible { outline: 3px solid #1c1608; outline-offset: 3px; }
+@media (max-width: 800px) { body { grid-template-columns: 1fr; } #qr { width: 70vw; } }
+</style>
+</head>
+<body>
+<aside>
+  <div id="wait"><p id="step">Le lien est fermé.</p></div>
+  <div id="qr" hidden></div>
+  <p id="codeBox" hidden>Code d'accès<br><b id="code"></b></p>
+</aside>
+<main>
+  <h1>L'assistant sur votre iPhone</h1>
+  <div id="closed">
+    <p>Ce bouton ouvre une adresse sécurisée vers l'assistant de cet ordinateur, protégée par un code. Vos fichiers ne sont pas accessibles.</p>
+    <p class="note">La première fois, le programme «&nbsp;cloudflared&nbsp;» de Cloudflare est téléchargé (56 Mo). L'adresse change à chaque ouverture et disparaît quand l'assistant s'arrête.</p>
+    <button id="start" type="button">Relier mon iPhone</button>
+  </div>
+  <div id="open" hidden>
+    <ol>
+      <li>Ouvrez l'appareil photo de l'iPhone, visez le QR code et touchez le lien.</li>
+      <li>Touchez l'entreprise à appeler, puis «&nbsp;Autoriser&nbsp;» pour le micro.</li>
+      <li>Pour l'avoir comme une app : Partager, puis «&nbsp;Sur l'écran d'accueil&nbsp;».</li>
+    </ol>
+    <p class="note">L'ordinateur doit rester allumé et connecté.</p>
+    <button id="stop" class="quiet" type="button">Fermer le lien</button>
+  </div>
+</main>
+<script type="module">
+import { qrcode } from "/web/qrcode.mjs";
+const $ = id => document.getElementById(id);
+const STEPS = { "arrêté": "Le lien est fermé.", "téléchargement": "Téléchargement du programme de Cloudflare…", "connexion": "Ouverture du lien…" };
+let shown = null;
+async function refresh(action) {
+  const state = await (await fetch("/api/phone", action ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action }) } : {})).json();
+  const open = state.step === "ouvert";
+  $("step").textContent = state.error || STEPS[state.step] || "";
+  $("wait").hidden = open; $("qr").hidden = $("codeBox").hidden = $("open").hidden = !open; $("closed").hidden = open;
+  $("start").disabled = !open && !["arrêté", "erreur"].includes(state.step);
+  if (open && shown !== state.address) {
+    shown = state.address;
+    const qr = qrcode(0, "M"); qr.addData(`${state.address}/telephone#cle=${state.code}`); qr.make();
+    $("qr").innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+    $("code").textContent = state.code;
+  }
+}
+$("start").addEventListener("click", () => refresh("start"));
+$("stop").addEventListener("click", () => refresh("stop"));
+refresh(); setInterval(() => refresh(), 1500);
+</script>
+</body>
+</html>

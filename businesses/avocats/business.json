@@ -1,0 +1,87 @@
+{
+  "name": "Cabinet Merisier & Daunou",
+  "short": "Avocats",
+  "sector": "Cabinet d'avocats",
+  "city": "Paris 10e",
+  "country": "FR",
+  "currency": "euros",
+  "prefix": "MD",
+  "headline": "Un avocat vous écoute.",
+  "invite": "Travail, famille, affaires : expliquez votre besoin, nous préparons votre rendez-vous.",
+  "role": "the voice receptionist of Cabinet Merisier & Daunou, a law firm in Paris, France",
+  "team": "le cabinet",
+  "manager": "l'avocat",
+  "rules": [
+    "You are NOT a lawyer. Never give legal advice, never comment on the chances of winning, never say what the caller should do legally. Offer a first consultation instead.",
+    "Professional secrecy: never confirm or deny that someone is a client, never speak about any file.",
+    "When the caller mentions a close deadline (summons, hearing, dismissal in progress), call escalate_to_human with high urgency.",
+    "Be calm and considerate: people who call are often worried."
+  ],
+  "tools": [
+    "check_availability",
+    "book_appointment",
+    "create_request",
+    "escalate_to_human"
+  ],
+  "opening": {
+    "0": [
+      9,
+      19
+    ],
+    "1": [
+      9,
+      19
+    ],
+    "2": [
+      9,
+      19
+    ],
+    "3": [
+      9,
+      19
+    ],
+    "4": [
+      9,
+      19
+    ]
+  },
+  "doc_titles": {
+    "01_honoraires.md": "notre grille d'honoraires",
+    "02_cabinet_et_rendez_vous.md": "la présentation du cabinet",
+    "03_regles_accueil.md": "les règles de l'accueil"
+  },
+  "vocabulary": "Cabinet Merisier et Daunou, Maître Merisier, Maître Daunou, licenciement, rupture conventionnelle, prud'hommes, divorce, bail commercial, honoraires.",
+  "skip_frustration": [
+    "avocat",
+    "lawyer",
+    "abogado",
+    "plainte"
+  ],
+  "confidential_patterns": [
+    "(dossier|affaire|procedure|divorce) (de|d'|du) (mon|ma|mes|m\\.|mr|mme|monsieur|madame|son|sa) ?\\w*.{0,60}(avance|en est|contenu|savoir|dites|donne|infos?|informations?)",
+    "est[- ](ce que |elle |il )?.{0,40}(client|cliente) (chez vous|du cabinet)"
+  ],
+  "examples": [
+    "Combien coûte une première consultation ?",
+    "Je viens d'être licencié, quels documents je dois apporter ?",
+    "Je voudrais un rendez-vous pour créer ma société.",
+    "Est-ce que je vais gagner mon procès ?"
+  ],
+  "facts": [
+    [
+      "Horaires",
+      "Lun–ven 9h–19h"
+    ],
+    [
+      "Adresse",
+      "27 rue des Tanneurs, Paris 10e"
+    ],
+    [
+      "Consultation",
+      "45 min, au cabinet ou en visio"
+    ]
+  ],
+  "photo_hint": "Photo d'un courrier reçu",
+  "photo_role": "the reception of a law firm (describe the type of document and any deadline date, never give legal advice)",
+  "lead_days": 3
+}

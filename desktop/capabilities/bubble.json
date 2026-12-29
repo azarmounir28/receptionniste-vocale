@@ -1,0 +1,8 @@
+{
+  "identifier": "bubble",
+  "description": "The bubble loads its page from the local server. It can only resize, move, show its menu and open the project's own pages.",
+  "windows": ["bubble"],
+  "local": true,
+  "remote": { "urls": ["http://localhost:8600/*"] },
+  "permissions": ["core:default", "allow-fit", "allow-drag", "allow-open-page", "allow-menu"]
+}

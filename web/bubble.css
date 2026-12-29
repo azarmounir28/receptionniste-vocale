@@ -1,0 +1,50 @@
+@font-face { font-family: "Onest"; src: url(fonts/onest.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Urbanist"; src: url(fonts/urbanist.woff2) format("woff2"); font-weight: 100 900; }
+/* Same colours as the page of each business (style.css) */
+body[data-b="garage"] { --panel:#ffc414; --on:#1c1608; --soft:#5a4708; --line:#dba400; --field:#ffe08a; --slip:#fff7da; --text:"Onest", "Segoe UI", sans-serif; }
+body[data-b="avocats"] { --panel:#4e1322; --on:#f6ebe6; --soft:#d9b9b6; --line:#73303f; --field:#67202f; --slip:#f6ebe6; --text:"Urbanist", "Segoe UI", sans-serif; }
+body[data-b="conciergerie"] { --panel:#0b4a5e; --on:#eef9f8; --soft:#a9d3d6; --line:#2d6a7c; --field:#155d72; --slip:#fff4ee; --text:"Urbanist", "Segoe UI", sans-serif; }
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { background: transparent; overflow: hidden; }
+body { font: 400 1rem/1.45 var(--text); color: var(--on); user-select: none; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+:focus-visible { outline: 3px solid var(--on); outline-offset: -5px; }
+
+#app { position: fixed; right: 0; bottom: 0; width: 132px; }
+.open #app { width: 384px; }
+#card { margin: 6px 14px 0 6px; background: var(--panel); border-radius: 22px; padding: 12px 18px 14px; animation: rise .22s ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+header { display: flex; align-items: center; justify-content: space-between; margin-right: -8px; }
+#switch { display: flex; gap: 14px; }
+#switch button { padding: 6px 0; color: var(--soft); border-bottom: 2px solid transparent; }
+#switch button[aria-pressed="true"] { color: var(--on); font-weight: 650; border-color: var(--on); }
+#close { width: 36px; height: 36px; border-radius: 50%; } #close:hover { background: var(--line); }
+#close svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; margin: auto; }
+
+#talk { max-height: 380px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; padding: 10px 0 4px; user-select: text; }
+.said { color: var(--soft); overflow-wrap: anywhere; } .said small { display: block; font-size: .93rem; }
+.reply { font-size: 1.22rem; line-height: 1.4; margin-top: 6px; text-wrap: pretty; overflow-wrap: anywhere; }
+.status { font-size: 1.22rem; line-height: 1.4; }
+.trouble { font-size: 1.05rem; }
+.under { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: .93rem; color: var(--soft); }
+.under button { text-decoration: underline; text-underline-offset: 3px; padding: 0; color: var(--on); }
+.slip { margin-top: 12px; background: var(--slip); color: #221b10; border-radius: 10px; padding: 10px 14px 12px; }
+.slip b, .slip span { display: block; } .slip .num { color: #5f584c; font-size: .93rem; }
+.wake { display: flex; gap: 10px; align-items: center; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line); font-size: .95rem; cursor: pointer; }
+.wake input { width: 18px; height: 18px; accent-color: var(--on); flex: none; }
+#mics { margin-top: 10px; font-size: .95rem; } #mics select { width: 100%; margin-top: 4px; padding: 7px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--field); }
+
+#dock { display: flex; align-items: center; justify-content: flex-end; height: 132px; }
+#form { flex: 1; margin-left: 6px; position: relative; }
+#form button { position: absolute; right: 6px; top: 6px; width: 40px; height: 40px; border-radius: 50%; background: var(--on); color: var(--panel); }
+#form svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; display: block; margin: auto; }
+#text:placeholder-shown + button { display: none; }
+#text { width: 100%; background: var(--panel); border: 0; border-radius: 26px; padding: 14px 52px 14px 20px; }
+#text::placeholder { color: var(--soft); opacity: 1; }
+#orb { width: 132px; height: 132px; flex: none; padding: 0; border-radius: 50%; touch-action: none; }
+#orb canvas { width: 132px; height: 132px; display: block; }
+#orb:focus-visible { outline: none; } #orb:focus-visible canvas { filter: drop-shadow(0 0 0 #fff) drop-shadow(0 0 3px #fff); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }

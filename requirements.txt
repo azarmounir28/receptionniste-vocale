@@ -1,0 +1,10 @@
+starlette>=1.0          # web server: the page, the voice turn, the tools
+uvicorn>=0.30           # runs the server
+python-multipart>=0.0.10  # receives the recording and the photo
+requests>=2.31          # Gemini, Groq, n8n and Open-Meteo calls
+numpy>=1.24             # document index: vectors and cosine similarity
+python-dotenv>=1.0      # reads .env
+edge-tts>=7.0           # the voices (free, no key)
+pyttsx3>=2.90           # offline voice if the network is down (Windows voices)
+tzdata>=2024.1          # local time of each business on Windows
+pytest>=8.0             # tests

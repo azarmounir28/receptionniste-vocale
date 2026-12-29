@@ -1,0 +1,81 @@
+{
+  "name": "Garage Tournevent",
+  "short": "Garage",
+  "sector": "Garage automobile",
+  "city": "Lyon 7e",
+  "country": "FR",
+  "currency": "euros",
+  "prefix": "GT",
+  "headline": "Votre voiture, on s'en occupe.",
+  "invite": "Rendez-vous, tarif, suivi de réparation : dites-nous ce qu'il vous faut.",
+  "role": "the voice receptionist of Garage Tournevent, a car repair garage in Lyon, France",
+  "team": "l'atelier",
+  "manager": "le chef d'atelier",
+  "rules": [
+    "Prices are the workshop's standard packages: say the exact price is confirmed by a written quote.",
+    "Safety first: if the caller describes a red warning light, grinding brakes, a soft brake pedal, smoke or a burning smell, tell them to stop driving and offer a tow, before anything else.",
+    "To know whether a car is ready, ask for the number plate and call repair_status."
+  ],
+  "tools": [
+    "check_availability",
+    "book_appointment",
+    "repair_status",
+    "create_request",
+    "escalate_to_human"
+  ],
+  "opening": {
+    "0": [
+      8,
+      18
+    ],
+    "1": [
+      8,
+      18
+    ],
+    "2": [
+      8,
+      18
+    ],
+    "3": [
+      8,
+      18
+    ],
+    "4": [
+      8,
+      18
+    ],
+    "5": [
+      9,
+      13
+    ]
+  },
+  "doc_titles": {
+    "01_tarifs.md": "nos tarifs d'atelier",
+    "02_conditions.md": "nos conditions d'atelier",
+    "03_questions_frequentes.md": "nos questions fréquentes"
+  },
+  "vocabulary": "Garage Tournevent, Lyon, vidange, révision, plaquettes de frein, distribution, embrayage, contrôle technique, plaque d'immatriculation, GT-482-LM.",
+  "examples": [
+    "Combien coûte une révision complète ?",
+    "Ma voiture GT-482-LM est prête ?",
+    "Je voudrais un rendez-vous pour mes freins cette semaine.",
+    "J'ai un voyant rouge allumé, je peux rouler ?"
+  ],
+  "facts": [
+    [
+      "Horaires",
+      "Lun–ven 8h–18h30, sam 9h–13h"
+    ],
+    [
+      "Adresse",
+      "14 rue des Aubiers, Lyon 7e"
+    ],
+    [
+      "Devis",
+      "Gratuit, valable 30 jours"
+    ]
+  ],
+  "photo_hint": "Photo d'un voyant ou d'un dégât",
+  "photo_role": "the reception of a car repair garage",
+  "lead_days": 1
+}

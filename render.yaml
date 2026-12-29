@@ -1,0 +1,24 @@
+# Free hosting on Render: "New", "Blueprint", choose this repository, then paste the two keys when asked.
+# n8n is not on this server: the built-in agent answers (same instructions, same tools).
+services:
+  - type: web
+    name: accueil-vocal
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py --no-browser
+    healthCheckPath: /telephone
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: PUBLIC_DEMO        # anyone may talk, with limits; what others said stays behind ACCESS_CODE
+        value: "true"
+      - key: BRAIN
+        value: python
+      - key: ACCESS_CODE
+        generateValue: true
+      - key: GEMINI_API_KEY     # never written here: Render asks for it
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false

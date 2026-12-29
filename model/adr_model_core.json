@@ -1,0 +1,65 @@
+{
+  "name": "core_6_features",
+  "target": "adr (EUR per night)",
+  "trained_on": "Resort Hotel (Algarve) bookings 2015-2017, Antonio, de Almeida & Nunes (2019)",
+  "features": [
+    "adults",
+    "children",
+    "season_index",
+    "total_of_special_requests",
+    "required_car_parking_spaces",
+    "total_nights"
+  ],
+  "train_mean": [
+    1.8460551002,
+    0.1147921398,
+    0.0718653069,
+    0.7080082947,
+    0.2121062506,
+    4.2436555742
+  ],
+  "train_std": [
+    0.4616207319,
+    0.4132034041,
+    0.7222376906,
+    0.8445703958,
+    0.4114481735,
+    3.2991059271
+  ],
+  "weights": [
+    11.7299013917,
+    13.6862242809,
+    32.899521829,
+    6.6028068868,
+    5.1668903203,
+    -4.3627408105
+  ],
+  "bias": 95.0248578059,
+  "encoding": {
+    "peak_week": 33,
+    "room_levels": [
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+    ],
+    "meal_levels": [
+      "HB",
+      "FB"
+    ],
+    "segment_levels": [
+      "Online TA",
+      "Offline TA/TO",
+      "Groups",
+      "Corporate",
+      "Complementary"
+    ],
+    "year_base": 2015
+  },
+  "test_metrics": {
+    "rmse": 40.233,
+    "r2": 0.5387
+  }
+}

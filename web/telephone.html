@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Accueil vocal</title>
+<!-- With these lines, "Sur l'écran d'accueil" gives an app: its own icon, full screen, no address bar -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Accueil vocal">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#3a0c18">
+<link rel="apple-touch-icon" href="/web/icone-iphone.png">
+<link rel="icon" href="/web/icone-iphone.png">
+<link rel="stylesheet" href="/web/telephone.css">
+</head>
+<body data-view="wait">
+<form id="gate" data-in="gate">
+  <h1>Code d'accès</h1>
+  <label for="code">Il est affiché sur l'ordinateur, sous le QR code.</label>
+  <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="ABCD-2345">
+  <p id="gateError" role="alert"></p>
+  <button type="submit">Entrer</button>
+</form>
+
+<main id="home" data-in="home" aria-label="Qui voulez-vous appeler ?"></main>
+<p id="install" data-in="home" hidden>Pour en faire une app : touchez Partager, puis « Sur l'écran d'accueil ».</p>
+
+<section id="call" data-in="call">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <header><b id="who"></b><select id="lang" aria-label="Langue"></select><span id="time" role="timer"></span></header>
+  <div id="words" aria-live="polite"></div>
+  <div id="middle">
+    <button id="orb" type="button">
+      <svg class="i-mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
+      <svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg>
+    </button>
+    <p id="status" role="status"></p>
+  </div>
+  <form id="write" hidden><input id="text" enterkeyhint="send" autocomplete="off" aria-label="Votre message" placeholder="Votre message"><button type="submit">Envoyer</button></form>
+  <nav aria-label="Pendant l'appel">
+    <button id="mute" type="button" aria-pressed="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M4 4l16 16"/></svg></i><span>Couper</span></button>
+    <label class="pick"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i><span>Photo</span><input id="photo" type="file" accept="image/*"></label>
+    <button id="pen" type="button" aria-expanded="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10h-8l-4 4v-4H4z"/></svg></i><span>Écrire</span></button>
+    <button id="hang" type="button"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path class="full" d="M3 14.5c0-4 4-6 9-6s9 2 9 6c0 1.6-.6 2-1.6 1.800l-3-.6c-.9-.2-1.3-.7-1.3-1.500v-1.700a11 11 0 0 0-6.2 0v1.700c0 .8-.4 1.3-1.3 1.500l-3 .6C3.600 16.5 3 16.100 3 14.5z"/></svg></i><span>Raccrocher</span></button>
+  </nav>
+</section>
+
+<section id="end" data-in="end">
+  <h1>Appel terminé</h1>
+  <p id="length"></p>
+  <div id="kept"></div>
+  <div class="next"><button id="again" type="button">Rappeler</button><button id="back" type="button">Fermer</button></div>
+</section>
+<script type="module" src="/web/telephone.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accueil vocal</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<aside class="panel">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <header>
+    <p class="brand" id="name"></p>
+    <p class="where" id="where"></p>
+  </header>
+  <div class="pitch">
+    <h1 id="headline"></h1>
+    <p id="invite"></p>
+  </div>
+  <div class="talk">
+    <button id="talk" type="button" aria-describedby="status">
+      <svg class="i-mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
+      <svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg>
+      <span id="talkLabel">Parler</span>
+    </button>
+    <p id="status" role="status" aria-live="polite"></p>
+  </div>
+  <dl id="facts"></dl>
+</aside>
+
+<main>
+  <div class="bar">
+    <nav id="switch" aria-label="Choisir l'entreprise"></nav>
+    <div class="options">
+      <label class="field"><span>Langue</span><select id="language"></select></label>
+      <button class="quiet" id="micButton" type="button" aria-expanded="false" aria-controls="micBox">Micro</button>
+      <button class="quiet" id="theme" type="button">Sombre</button>
+      <button class="quiet" id="reset" type="button">Effacer</button>
+    </div>
+  </div>
+  <div id="micBox" class="micbox" hidden>
+    <label for="mic">Micro utilisé</label>
+    <select id="mic"></select>
+    <label class="check"><input type="checkbox" id="handsfree"> Mains libres : je réécoute après chaque réponse</label>
+  </div>
+
+  <div id="thread" class="thread" aria-live="polite">
+    <div class="start" id="start">
+      <h2>Par exemple</h2>
+      <ul id="examples"></ul>
+    </div>
+  </div>
+
+  <form id="form">
+    <div class="photo" id="photoBox" hidden><img id="photoView" alt="Photo choisie"><button type="button" class="quiet" id="photoClear">Retirer la photo</button></div>
+    <div id="placeBox" class="place" hidden><label for="place">Votre logement</label><select id="place"></select></div>
+    <div class="write">
+      <label class="attach" title="Ajouter une photo"><input type="file" id="photo" accept="image/*">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2.5h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg><span class="sr" id="photoHint">Ajouter une photo</span></label>
+      <input id="text" autocomplete="off" placeholder="Ou écrivez votre demande" aria-label="Votre demande">
+      <button type="submit" id="send">Envoyer</button>
+    </div>
+  </form>
+</main>
+<script type="module" src="/web/app.js"></script>
+</body>
+</html>
